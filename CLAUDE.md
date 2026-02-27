@@ -24,9 +24,11 @@ cd backend && uv run uvicorn backend.main:app --reload --port 8000
 uv run scripts/export_gliner2_onnx.py
 
 # Lint and format (Python)
-uv run ruff check .
-uv run ruff check --fix .
-uv run ruff format .
+# Note: uv run ruff fails from repo root due to hatchling misconfiguration.
+# Use uvx instead:
+uvx ruff check backend/
+uvx ruff check --fix backend/
+uvx ruff format backend/
 
 # Build extension
 cd extension && npm install && npm run build
@@ -54,6 +56,15 @@ cd extension && npm run dev
   - `FEED_TITLE` — Podcast title (optional, has default)
   - `FEED_AUTHOR` — Podcast author (optional)
 - **Bucket setup**: `episodes/` blobs are private; `feed.xml` is public-read
+
+## Known Gotchas
+
+- **ruff via `uv run`**: Fails from the repo root because of a hatchling build config issue (`Unable to determine which files to ship`). Use `uvx ruff` directly instead.
+- **NER model**: GLiNER2 (`urchade/gliner_medium-v2.1`) is an entity-recognition model only — it cannot run zero-shot classification. Category is derived via a lightweight entity-type heuristic in `src/utils/ner.ts`.
+- **`@types/mozilla__readability`**: Only versions up to `0.4.2` exist on npm. The package.json is pinned to `^0.4.2`.
+- **Icons**: `extension/icons/` contains solid-colour placeholder PNGs. Replace before Chrome Web Store submission.
+- **`episodes/` blobs**: Currently public-read via direct GCS URL. For a private feed, switch to signed URLs.
+- **Backend auth**: `/upload` is unauthenticated. Add a pre-shared secret header before public deployment.
 
 ## Architecture Notes
 
