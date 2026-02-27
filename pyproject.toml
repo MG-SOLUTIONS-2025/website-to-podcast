@@ -1,0 +1,21 @@
+[project]
+name = "website-to-audio"
+version = "0.1.0"
+description = "Convert website content to podcast-quality audio via a browser extension + FastAPI backend"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["backend"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
