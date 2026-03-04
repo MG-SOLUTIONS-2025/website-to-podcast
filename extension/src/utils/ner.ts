@@ -27,7 +27,8 @@ export interface NERResult {
   categoryScore: number;
 }
 
-let nerPipelineCache: ReturnType<typeof pipeline> | null = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let nerPipelineCache: Promise<any> | null = null;
 
 export type ProgressCallback = (progress: number, message: string) => void;
 

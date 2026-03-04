@@ -14,9 +14,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-# Run root placeholder
-uv run main.py
-
 # Run backend locally
 cd backend && uv run uvicorn backend.main:app --reload --port 8000
 
@@ -24,8 +21,6 @@ cd backend && uv run uvicorn backend.main:app --reload --port 8000
 uv run scripts/export_gliner2_onnx.py
 
 # Lint and format (Python)
-# Note: uv run ruff fails from repo root due to hatchling misconfiguration.
-# Use uvx instead:
 uvx ruff check backend/
 uvx ruff check --fix backend/
 uvx ruff format backend/
@@ -59,7 +54,7 @@ cd extension && npm run dev
 
 ## Known Gotchas
 
-- **ruff via `uv run`**: Fails from the repo root because of a hatchling build config issue (`Unable to determine which files to ship`). Use `uvx ruff` directly instead.
+- **ruff via `uv run`**: Use `uvx ruff` from the repo root for convenience. The root `pyproject.toml` is a workspace-only config with `packages = []`.
 - **NER model**: GLiNER2 (`urchade/gliner_medium-v2.1`) is an entity-recognition model only — it cannot run zero-shot classification. Category is derived via a lightweight entity-type heuristic in `src/utils/ner.ts`.
 - **`@types/mozilla__readability`**: Only versions up to `0.4.2` exist on npm. The package.json is pinned to `^0.4.2`.
 - **Icons**: `extension/icons/` contains solid-colour placeholder PNGs. Replace before Chrome Web Store submission.

@@ -177,7 +177,7 @@ async function uploadEpisode(
   backendUrl: string
 ): Promise<string> {
   const form = new FormData();
-  form.append("audio", new Blob([mp3], { type: "audio/mpeg" }), "episode.mp3");
+  form.append("audio", new Blob([mp3 as BlobPart], { type: "audio/mpeg" }), "episode.mp3");
   form.append("metadata", JSON.stringify(metadata));
 
   const response = await fetch(`${backendUrl}/upload`, {

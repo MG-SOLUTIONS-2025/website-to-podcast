@@ -1,4 +1,4 @@
-# website-to-podcast
+# website-to-audio
 
 Convert long-form web articles into podcast-quality MP3s and sync them to a private RSS feed that works in Apple Podcasts, Overcast, Pocket Casts, and any RSS-capable app.
 

@@ -15,8 +15,11 @@ dependencies = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.uv]
-dev-dependencies = [
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+[dependency-groups]
+dev = [
     "ruff>=0.6.0",
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
